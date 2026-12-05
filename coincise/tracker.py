@@ -1,5 +1,7 @@
 """ExpenseTracker: keeps all expenses and summarizes them."""
 
+import datetime
+
 from coincise.budget import Budget
 from coincise.expense import Expense, RecurringExpense
 from coincise.validation import check_text
@@ -47,6 +49,27 @@ class ExpenseTracker:
                 category = expense.get_category()
                 summary[category] = summary.get(category, 0) + expense.get_amount()
         return summary
+
+    def average_per_category(self):
+        """Return a dictionary of category -> average amount per expense."""
+        counts = {}
+        for expense in self._expenses:
+            category = expense.get_category()
+            counts[category] = counts.get(category, 0) + 1
+        totals = self.total_by_category()
+        return {category: totals[category] / counts[category] for category in totals}
+
+    def daily_average(self, day):
+        """Return the total of day's Monday-to-Sunday week, divided by 7."""
+        if not isinstance(day, datetime.date):
+            raise TypeError("day must be a datetime.date.")
+        monday = day.toordinal() - day.weekday()
+        sunday = monday + 6
+        total = 0
+        for expense in self._expenses:
+            if monday <= expense.get_date().toordinal() <= sunday:
+                total += expense.get_amount()
+        return total / 7
 
     def top_spending(self):
         """Return the highest single expense, or None if there are no expenses."""
