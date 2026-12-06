@@ -66,14 +66,6 @@ A `RecurringExpense` is only labeled as repeating. coincise does not add it agai
 | `Budget` | A spending limit, for everything or for one category |
 | `ExpenseTracker` | Keeps the expenses and summarizes them |
 
-## Demo and tests
-
-Clone the repository, then run these inside its folder:
-
-```bash
-python demo.py
-python -m unittest -v
-```
 
 ## Contributors
 
