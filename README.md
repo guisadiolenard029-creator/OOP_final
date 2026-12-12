@@ -24,7 +24,13 @@ Good to know:
 
 ## Installation
 
-coincise is not on PyPI yet. For now, install it from GitHub:
+Install it from PyPI:
+
+```bash
+pip install coincise
+```
+
+To install the latest code from GitHub instead:
 
 ```bash
 pip install git+https://github.com/guisadiolenard029-creator/OOP_final.git
